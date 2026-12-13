@@ -1,8 +1,13 @@
-# AI Ad Creatives (Ad Creative Tester)
+# AI Creatives
 
 A Windows desktop app that scores **2–4 ad creatives** against performance-marketing best practices **before** you spend on Meta or Google. Every score is an **AI estimate**, not measured ad performance — always confirm winners with a small A/B test.
 
-**Stack:** WinUI 3 · .NET 8 · unpackaged · CommunityToolkit.Mvvm · OpenRouter (vision) · QuestPDF
+**Stack:** WinUI 3 · .NET 8 · unpackaged · CommunityToolkit.Mvvm · OpenRouter (vision) · QuestPDF  
+**License:** [MIT](LICENSE)
+
+### Download
+
+**[AI Creatives v1.0.0](https://github.com/vinit-oza/AI-Ad-Creatives/releases/tag/v1.0.0)** — Windows x64 self-contained zip (`AI-Creatives-v1.0.0-win-x64.zip`). Extract and run `AICreatives.exe`.
 
 ---
 
@@ -106,7 +111,7 @@ flowchart TB
 
 ## Screenshots
 
-Captured from a local Debug launch of **Ad Creative Tester** (window crop). Navigation automation could not reliably switch panes in this environment, so these frames primarily show the running shell / Test surface. Replace files under [`docs/screenshots/`](docs/screenshots/) with sharper per-screen grabs anytime.
+Captured from a local Debug launch of **AI Creatives** (window crop). Navigation automation could not reliably switch panes in this environment, so these frames primarily show the running shell / Test surface. Replace files under [`docs/screenshots/`](docs/screenshots/) with sharper per-screen grabs anytime.
 
 | | |
 |--|--|
@@ -122,10 +127,16 @@ Additional captures: [`history.png`](docs/screenshots/history.png), [`settings.p
 ### Requirements
 
 - Windows 10 (1809+) / 11  
-- .NET 8 SDK  
+- .NET 8 SDK (only if building from source)  
 - Free [OpenRouter](https://openrouter.ai) API key  
 
-### Build and run
+### Download prebuilt (recommended)
+
+1. Open the [v1.0.0 release](https://github.com/vinit-oza/AI-Ad-Creatives/releases/tag/v1.0.0).
+2. Download **`AI-Creatives-v1.0.0-win-x64.zip`**.
+3. Extract the folder and run **`AICreatives.exe`**.
+
+### Build and run from source
 
 ```powershell
 dotnet restore AdCreativeTester.sln
@@ -171,6 +182,6 @@ docs/             PLAN, PRD, CASE_STUDY, screenshots
 
 ---
 
-## License / portfolio
+## License
 
-Built as a portfolio WinUI demo for pre-launch creative review workflows.
+MIT — see [LICENSE](LICENSE). Built as a portfolio WinUI demo for pre-launch creative review workflows.

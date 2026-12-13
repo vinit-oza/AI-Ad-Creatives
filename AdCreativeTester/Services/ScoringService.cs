@@ -29,7 +29,7 @@ public sealed class ScoringService
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
         client.DefaultRequestHeaders.TryAddWithoutValidation("HTTP-Referer", "https://local.adcreativetester");
-        client.DefaultRequestHeaders.TryAddWithoutValidation("X-Title", "Ad Creative Tester");
+        client.DefaultRequestHeaders.TryAddWithoutValidation("X-Title", "AI Creatives");
         return client;
     }
 

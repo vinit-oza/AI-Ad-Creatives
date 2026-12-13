@@ -13,7 +13,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
 
-        Title = "Ad Creative Tester";
+        Title = "AI Creatives";
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
 
