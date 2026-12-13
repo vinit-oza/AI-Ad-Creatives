@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AdCreativeTester.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:AdCreativeTester.ViewModels"
+    NavigationCacheMode="Disabled">
+
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="History" Style="{StaticResource HeadlineText}" />
+            <TextBlock Text="{x:Bind ViewModel.AgreementRateText, Mode=OneWay}" Style="{StaticResource BodyText}" />
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" Style="{StaticResource CaptionText}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="8">
+            <Border Style="{StaticResource GlassCard}" Visibility="{x:Bind ViewModel.TrendVisibility, Mode=OneWay}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="AI agreement trend (weekly)" FontWeight="SemiBold" />
+                    <TextBlock Text="Based on user-entered real winners vs AI pick." Style="{StaticResource CaptionText}" />
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.AgreementTrend, Mode=OneWay}">
+                        <ItemsRepeater.Layout>
+                            <UniformGridLayout
+                                MinItemWidth="72"
+                                MinColumnSpacing="8"
+                                MinRowSpacing="8"
+                                ItemsStretch="Fill" />
+                        </ItemsRepeater.Layout>
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AgreementSparkVm">
+                                <StackPanel Spacing="4">
+                                    <ProgressBar Minimum="0" Maximum="100" Value="{x:Bind RatePercent}" Height="8" />
+                                    <TextBlock Text="{x:Bind Caption}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </StackPanel>
+            </Border>
+            <TextBox
+                Header="Search by label"
+                PlaceholderText="Version A, model, …"
+                Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                AutomationProperties.Name="Search history" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock
+                    Text="No past tests yet. Score ads on the Test page to build history."
+                    Style="{StaticResource BodyText}"
+                    Margin="0,24,0,0"
+                    Visibility="{x:Bind ViewModel.EmptyVisibility, Mode=OneWay}" />
+
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="12" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HistoryCardVm">
+                            <Border Style="{StaticResource GlassCard}">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="72" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="72" Height="72" CornerRadius="10">
+                                        <Image Source="{x:Bind PrimaryThumb}" Stretch="UniformToFill" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind CreatedLocal}" FontWeight="SemiBold" />
+                                        <TextBlock Style="{StaticResource CaptionText}">
+                                            <Run Text="Winner " /><Run Text="{x:Bind WinnerId}" />
+                                            <Run Text=" · " /><Run Text="{x:Bind Labels}" />
+                                        </TextBlock>
+                                        <TextBlock Text="{x:Bind ModelUsed}" Style="{StaticResource CaptionText}" />
+                                        <TextBlock Text="{x:Bind MatchText}" Style="{StaticResource CaptionText}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center">
+                                        <Button Content="Open" Style="{StaticResource PrimaryButton}"
+                                                Click="Open_Click" Tag="{x:Bind}"
+                                                AutomationProperties.Name="Open past test" />
+                                        <Button Content="Delete" Style="{StaticResource SecondaryButton}"
+                                                Click="Delete_Click" Tag="{x:Bind}"
+                                                ToolTipService.ToolTip="Delete this test and its files"
+                                                AutomationProperties.Name="Delete past test" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AdCreativeTester (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AdCreativeTester (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

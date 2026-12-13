@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AdCreativeTester.Views.ResultsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:AdCreativeTester.ViewModels"
+    xmlns:models="using:AdCreativeTester.Models"
+    NavigationCacheMode="Disabled">
+
+    <Grid Padding="20" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Results" Style="{StaticResource HeadlineText}" />
+            <TextBlock Text="{x:Bind ViewModel.WinnerHeadline, Mode=OneWay}" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+            <TextBlock Text="{x:Bind ViewModel.ContextLine, Mode=OneWay}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" Style="{StaticResource CaptionText}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16">
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.RankedCreatives, Mode=OneWay}">
+                    <ItemsRepeater.Layout>
+                        <StackLayout Spacing="12" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RankedCreativeVm">
+                            <Border Style="{StaticResource GlassCard}"
+                                    BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                                    BorderThickness="{x:Bind WinnerBorder}"
+                                    Tag="{x:Bind}"
+                                    PointerPressed="Card_PointerPressed"
+                                    AutomationProperties.Name="{x:Bind TitleText}">
+                                <Grid ColumnSpacing="12" RowSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="96" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Border Width="96" Height="96" CornerRadius="10">
+                                        <Image Source="{x:Bind Thumbnail}" Stretch="UniformToFill" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock
+                                                Text="{x:Bind TitleText}"
+                                                FontWeight="SemiBold"
+                                                FontSize="16"
+                                                TextWrapping="Wrap"
+                                                IsHitTestVisible="False" />
+                                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="6" Padding="8,2"
+                                                    Visibility="{x:Bind WinnerVisibility}"
+                                                    IsHitTestVisible="False">
+                                                <TextBlock Text="{x:Bind BadgeText}" Foreground="White" FontSize="12" />
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Style="{StaticResource CaptionText}" IsHitTestVisible="False"
+                                                   Text="{x:Bind OverallRankLine}" />
+                                        <TextBlock Style="{StaticResource BodyText}" IsHitTestVisible="False"
+                                                   Text="{x:Bind StrengthsLine}" TextWrapping="Wrap" />
+                                        <TextBlock Style="{StaticResource BodyText}" IsHitTestVisible="False"
+                                                   Text="{x:Bind FixesLine}" TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" Content="Details" Style="{StaticResource SecondaryButton}"
+                                            Click="Details_Click" Tag="{x:Bind}"
+                                            ToolTipService.ToolTip="Expand or collapse criteria"
+                                            AutomationProperties.Name="Toggle details" />
+
+                                    <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Spacing="6" Margin="0,8,0,0"
+                                                Visibility="{x:Bind ExpandedVisibility, Mode=OneWay}">
+                                        <TextBlock Text="All criteria (AI estimate)" FontWeight="SemiBold" />
+                                        <ItemsControl ItemsSource="{x:Bind Criteria}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="models:CriterionScore">
+                                                    <Grid Margin="0,2" ColumnSpacing="8">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="3*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource CaptionText}" />
+                                                        <ProgressBar Grid.Column="1" Minimum="0" Maximum="10" Value="{x:Bind Score}" Height="6" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{x:Bind Reason}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="Rule-based checks" FontWeight="SemiBold" Margin="0,8,0,0" />
+                                        <TextBlock Text="{x:Bind RuleAspect}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind RuleResolution}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind RuleBrightness}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+
+                <Border Style="{StaticResource GlassCard}" Visibility="{x:Bind ViewModel.ComparisonVisibility, Mode=OneWay}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{x:Bind ViewModel.ComparisonCaption, Mode=OneWay}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.ComparisonRows, Mode=OneWay}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Spacing="10" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="vm:MetricCompareRowVm">
+                                    <Grid RowSpacing="4">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind MetricName}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="1" Text="{x:Bind BestLabel}" Style="{StaticResource CaptionText}" />
+                                        </Grid>
+                                        <Grid Grid.Row="1" ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="36" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind LabelA}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            <ProgressBar Grid.Column="1" Minimum="0" Maximum="10" Value="{x:Bind ScoreA}" Height="10" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{x:Bind ScoreAText}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <Grid Grid.Row="2" ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="36" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind LabelB}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            <ProgressBar Grid.Column="1" Minimum="0" Maximum="10" Value="{x:Bind ScoreB}" Height="10" VerticalAlignment="Center"
+                                                         Foreground="{ThemeResource SystemFillColorAttentionBrush}" />
+                                            <TextBlock Grid.Column="2" Text="{x:Bind ScoreBText}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource GlassCard}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Summary" FontWeight="SemiBold" FontSize="16" />
+                        <TextBlock Text="{x:Bind ViewModel.WinnerReason, Mode=OneWay}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource CaptionText}" Text="{x:Bind ViewModel.SummaryMetaLine, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.Caveat, Mode=OneWay}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.BlindVoteLine, Mode=OneWay}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource GlassCard}" Visibility="{x:Bind ViewModel.RealResultsVisibility, Mode=OneWay}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Log real results (user-entered)" FontWeight="SemiBold" />
+                        <TextBlock Text="After you run ads, enter CTR (%) or cost per result. Used only to compare against the AI pick." Style="{StaticResource CaptionText}" />
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.RankedCreatives, Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:RankedCreativeVm">
+                                    <Grid ColumnSpacing="8" Margin="0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{x:Bind TitleText}" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        <TextBox Grid.Column="1" Header="CTR %" Text="{x:Bind RealCtrText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBox Grid.Column="2" Header="Cost / result" Text="{x:Bind RealCprText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="Save real results" Style="{StaticResource SecondaryButton}" Command="{x:Bind ViewModel.SaveRealResultsCommand}" />
+                        <TextBlock Text="{x:Bind ViewModel.AiMatchLabel, Mode=OneWay}" Style="{StaticResource BodyText}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock
+            Grid.Row="2"
+            Text="{x:Bind ViewModel.DisclaimerText}"
+            Style="{StaticResource CaptionText}"
+            TextWrapping="Wrap"
+            Margin="0,4,0,0" />
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+            <Button Content="Copy summary" Style="{StaticResource SecondaryButton}"
+                    Command="{x:Bind ViewModel.CopySummaryCommand}"
+                    AutomationProperties.Name="Copy summary to clipboard" />
+            <Button Content="Export PDF one-pager" Style="{StaticResource SecondaryButton}"
+                    Command="{x:Bind ViewModel.ExportPdfCommand}"
+                    ToolTipService.ToolTip="PDF only — no CSV"
+                    AutomationProperties.Name="Export PDF one-pager" />
+            <Button Content="Test again" Style="{StaticResource PrimaryButton}" Command="{x:Bind ViewModel.TestAgainCommand}" />
+        </StackPanel>
+    </Grid>
+</Page>

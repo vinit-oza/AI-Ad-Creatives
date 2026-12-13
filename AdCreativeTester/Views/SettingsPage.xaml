@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="AdCreativeTester.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="24" VerticalScrollBarVisibility="Auto">
+        <Border x:Name="Card" Style="{StaticResource GlassCard}" MaxWidth="760" HorizontalAlignment="Left">
+            <StackPanel Spacing="16">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Settings" Style="{StaticResource HeadlineText}" />
+                    <TextBlock
+                        Text="Bring your own free OpenRouter key for scoring. It is encrypted on this PC and never stored in the repo."
+                        Style="{StaticResource BodyText}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <PasswordBox
+                    x:Name="ApiKeyBox"
+                    Header="OpenRouter API key"
+                    PasswordChanged="ApiKeyBox_PasswordChanged"
+                    PasswordRevealMode="Peek"
+                    AutomationProperties.Name="OpenRouter API key" />
+
+                <TextBox
+                    x:Name="ApiKeyPlainBox"
+                    Header="OpenRouter API key"
+                    Text="{x:Bind ViewModel.ApiKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    Visibility="Collapsed"
+                    AutomationProperties.Name="OpenRouter API key plain" />
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        Content="{x:Bind ViewModel.PasswordRevealLabel, Mode=OneWay}"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{x:Bind ViewModel.ToggleApiKeyVisibilityCommand}"
+                        Click="Reveal_Click"
+                        AutomationProperties.Name="Show or hide API key" />
+                    <Button
+                        Content="Clear key"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{x:Bind ViewModel.ClearApiKeyCommand}"
+                        ToolTipService.ToolTip="Remove the encrypted key from this PC"
+                        AutomationProperties.Name="Clear API key" />
+                    <Button
+                        Content="Open data folder"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{x:Bind ViewModel.OpenDataFolderCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.DataFolderPath}"
+                        AutomationProperties.Name="Open local data folder" />
+                </StackPanel>
+
+                <TextBlock Text="Scoring models" FontWeight="SemiBold" Margin="0,8,0,0" />
+                <TextBox
+                    Header="Main model id"
+                    Text="{x:Bind ViewModel.MainModelId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    AutomationProperties.Name="Main scoring model id" />
+                <TextBox
+                    Header="Fallback model id"
+                    Text="{x:Bind ViewModel.FallbackModelId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    AutomationProperties.Name="Fallback scoring model id" />
+                <Button
+                    Content="Reset model defaults"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{x:Bind ViewModel.ResetModelDefaultsCommand}"
+                    HorizontalAlignment="Left"
+                    AutomationProperties.Name="Reset model defaults" />
+
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,0">
+                    <Button Content="Save" Style="{StaticResource PrimaryButton}" Command="{x:Bind ViewModel.SaveCommand}"
+                            AutomationProperties.Name="Save settings" />
+                    <Button Content="Test connection" Style="{StaticResource SecondaryButton}"
+                            Command="{x:Bind ViewModel.TestConnectionCommand}"
+                            AutomationProperties.Name="Test OpenRouter scoring connection" />
+                    <ProgressRing Width="24" Height="24" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                </StackPanel>
+
+                <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+                <HyperlinkButton Content="Get a free OpenRouter key" NavigateUri="https://openrouter.ai/"
+                                 AutomationProperties.Name="Open OpenRouter website" />
+                <TextBlock
+                    Text="Free models change often — if the main model fails, scoring switches to the fallback automatically. Keyboard: Ctrl+O add images · Enter score · Esc cancel / back."
+                    Style="{StaticResource CaptionText}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Page>
